@@ -6,11 +6,20 @@ A fork of ScummVM's Tinsel engine that makes **Discworld Noir** (English, Window
 
 Upstream ScummVM detects Discworld Noir but marks it unstable. This fork adds the 3D actor movement and corrects the notebook, conversations, movie audio and speech, music fades, lighting and saves (58 engine files). It is a patch on ScummVM, not a separate program, and it reads your own copy of the game. No game data is included.
 
+## Download
+
+| Your system | Download | Setup |
+| --- | --- | --- |
+| Windows 10/11, 64-bit | [Windows ZIP](https://github.com/Alexbeav/discworld-noir-scummvm/releases/latest/download/discworld-noir-scummvm-windows-x86_64.zip) | [Windows instructions](#install-on-windows) |
+| Linux / Steam Deck, x86_64 | [Linux archive](https://github.com/Alexbeav/discworld-noir-scummvm/releases/latest/download/discworld-noir-scummvm-linux-x86_64.tar.gz) | [Linux / Steam Deck instructions](#install-on-linux-or-steam-deck) |
+
+Download the package for your system, rather than GitHub's **Source code** archives. Both packages require your own English Windows 3-CD copy of Discworld Noir. Checksums are on the [release page](https://github.com/Alexbeav/discworld-noir-scummvm/releases/latest).
+
 ## State
 
-- Two automated playthroughs reached the ending with normal mouse input.
+- Two automated playthroughs reached the ending with normal mouse input during development, with changes between builds. A complete playthrough of the current release on one unchanged build has not been recorded.
 - A human playthrough is under way. Bugs found so far are fixed; see [Known issues](#known-issues).
-- Tested on Windows, and on Linux on a Steam Deck (SteamOS) and on Arch. Linux builds: see [Releases](../../releases).
+- Tested on Windows, and on Linux on a Steam Deck (SteamOS) and on Arch. The new Windows Release-mode package has separate startup and packaging checks; those are not a new gameplay playthrough.
 
 ## Screenshots
 
@@ -25,6 +34,21 @@ All taken from this build.
 
 - Discworld Noir, English Windows version, all three CDs. Other languages and the demo are not tested.
 - This build (from Releases) or ScummVM built from source with [the patch](noir.patch).
+
+## Install on Windows
+
+1. Download the **Windows ZIP** above. Right-click it and choose **Extract All**. Extract the whole folder before starting anything.
+2. Make a separate game-data folder, for example `C:\Games\Discworld Noir\game`.
+3. Copy the contents of `cd1` from CD 1, `cd2` from CD 2 and `cd3` from CD 3 into that one folder. Put the files directly in the game-data folder, without the `cd1`, `cd2` or `cd3` subfolders. Repeated files are identical; skip or replace them. The result is 317 files, about 1.2 GB.
+4. Open the extracted download and double-click **noir-scummvm.cmd**. Keep `scummvm.exe` and all included DLLs together; no separate ScummVM installation is needed.
+5. Click **Add Game...**, select your game-data folder and confirm **Discworld Noir**.
+6. Click **Start** and accept the unstable-game warning. Save manually while playing.
+
+The launcher keeps this fork's settings and saves in `%APPDATA%\DiscworldNoirScummVM`, separate from other ScummVM installations. After the first setup, use the same launcher and select the game to play again. To uninstall, remove the extracted download; settings and saves stay in that AppData folder.
+
+On first launch, it selects windowed software graphics and disables autosave. It preserves your settings on later launches.
+
+The package includes the required application DLLs and Visual C++ runtime DLLs. It requires 64-bit Windows 10 or 11; this package has not been tested on older Windows or Windows on ARM. The `QUICKSTART.txt` inside the ZIP repeats these instructions.
 
 ## Install on Linux or Steam Deck
 
